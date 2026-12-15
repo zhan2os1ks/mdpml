@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<language name="MDPML"
+          version="2"
+          kateversion="5.0"
+          section="Markup"
+          extensions="*.mdpml">
+
+    <highlighting>
+        <list name="keywords">
+            <item>{</item>
+            <item>{{</item>
+            <item>}</item>
+            <item>}}</item>
+            <item>.</item>
+        </list>
+
+        <contexts>
+            <context name="Normal"
+                     attribute="Normal Text"
+                     lineEndContext="#stay">
+
+                <RegExpr attribute="High Keyword"
+                         context="HighKeyword"
+                         String="\}+"/>
+
+                <DetectChar attribute="Keyword"
+                            context="SpecialKeyword"
+                            char="\"/>
+
+                <DetectChar attribute="Keyword"
+                            context="InBrackets"
+                            char="["/>
+
+                <DetectChar attribute="String"
+                            context="String"
+                            char="&quot;"/>
+
+                <DetectChar attribute="Comment"
+                            context="Comment"
+                            char="#"/>
+
+                <keyword attribute="Keyword"
+                         context="#stay"
+                         String="keywords"/>
+
+                <Int attribute="Number"
+                     context="#stay"/>
+                </context>
+
+                <context name="HighKeyword"
+                         attribute="High Keyword"
+                         lineEndContext="#pop">
+                    <RegExpr attribute="High Keyword"
+                             context="#pop"
+                             String="\{+"/>
+                    </context>
+
+                    <context name="SpecialKeyword"
+                             attribute="Special Keyword"
+                             lineEndContext="#pop">
+                        </context>
+
+                        <context name="InBrackets"
+                                 attribute="Keyword"
+                                 lineEndContext="#pop">
+                            <DetectChar attribute="Keyword"
+                                        context="#pop"
+                                        char="]"/>
+                            </context>
+
+                            <context name="String"
+                                     attribute="String"
+                                     lineEndContext="#stay">
+                                <DetectChar attribute="String"
+                                            context="#pop"
+                                            char="&quot;"/>
+                                </context>
+
+                                <context name="Comment"
+                                         attribute="Comment"
+                                         lineEndContext="#pop">
+                                    </context>
+                                </contexts>
+
+                                <itemDatas>
+                                    <itemData name="Normal Text"
+                                              defStyleNum="dsNormal"/>
+
+                                    <itemData name="Keyword"
+                                              defStyleNum="dsKeyword"
+                                              color="#3ac130"
+                                              bold="0"/>
+
+                                    <itemData name="High Keyword"
+                                              defStyleNum="dsKeyword"
+                                              color="#d9fcdf"
+                                              bold="1"/>
+
+                                    <itemData name="Special Keyword"
+                                              defStyleNum="dsNormal"
+                                              color="#f9a05c"/>
+
+                                    <itemData name="Number"
+                                              defStyleNum="dsDecVal"/>
+
+                                    <itemData name="String"
+                                              defStyleNum="dsString"/>
+
+                                    <itemData name="Comment"
+                                              defStyleNum="dsComment"/>
+                                    </itemDatas>
+                                </highlighting>
+                            </language>
